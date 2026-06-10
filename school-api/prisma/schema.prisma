@@ -1,0 +1,39 @@
+generator client {
+ provider = "prisma-client-js"
+}
+
+datasource db {
+ provider = "postgresql"
+ url      = env("DATABASE_URL")
+}
+
+model Schedule {
+ id            String   @id @default(uuid())
+
+ class_code    String
+ class_name    String
+
+ subject_code  String
+
+ teacher_nik   String
+ teacher_name  String
+
+ date          DateTime
+
+ jam_ke        Int
+
+ time_start    String
+ time_end      String
+}
+
+const result =
+await prisma.$queryRaw`
+SELECT
+teacher_nik,
+teacher_name,
+COUNT(*) total_jp
+FROM schedules
+GROUP BY
+teacher_nik,
+teacher_name
+`;
